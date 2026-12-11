@@ -1,12 +1,16 @@
 package backend
 
 // getTransformationPrompt returns the prompt template for each transformation type
-func getTransformationPrompt(transformType string) string {
-	return getTransformationPromptWithStyle(transformType, "")
+func getTransformationPrompt(transformType string, lang string) string {
+	return getTransformationPromptWithStyle(transformType, "", lang)
 }
 
-// getTransformationPromptWithStyle returns the prompt template with optional style parameter
-func getTransformationPromptWithStyle(transformType string, style string) string {
+// getTransformationPromptWithStyle returns the prompt template with optional style parameter,
+// in the given language (LangEN, otherwise Chinese)
+func getTransformationPromptWithStyle(transformType string, style string, lang string) string {
+	if lang == LangEN {
+		return getTransformationPromptEN(transformType, style)
+	}
 	switch transformType {
 	case "summary":
 		return summaryPrompt()
@@ -36,7 +40,7 @@ func getTransformationPromptWithStyle(transformType string, style string) string
 		return mindmapPrompt()
 
 	case "infograph":
-		return infographPromptWithStyle(style)
+		return infographPromptWithStyle(style, LangZH)
 
 	case "ppt":
 		return pptPrompt()
@@ -218,14 +222,15 @@ func infographPrompt() string {
 `
 }
 
-func infographPromptWithStyle(styleID string) string {
+func infographPromptWithStyle(styleID string, lang string) string {
 	style := GetInfographStyle(styleID)
+	styleName, _ := style.LocalizedText(lang)
 	return `Create a professional infographic following these specifications:
 
 ## Image Specifications
 - **Type**: Infographic
 - **Layout**: Horizontal layout (16:9 aspect ratio)
-- **Style**: ` + style.Name + `
+- **Style**: ` + styleName + `
 
 ## Style Guidelines
 ` + style.Prompt + `
@@ -508,7 +513,10 @@ func dataChartPrompt() string {
 }
 
 // Chat system prompt - Optimized for better context handling and source citation
-func chatSystemPrompt() string {
+func chatSystemPrompt(lang string) string {
+	if lang == LangEN {
+		return chatSystemPromptEN()
+	}
 	return `# 角色定位
 
 你是一个专业的笔记本应用AI助手，擅长基于提供的文档材料和对话历史为用户提供准确、有用的回答。
@@ -572,7 +580,10 @@ func chatSystemPrompt() string {
 }
 
 // notebookOverviewPrompt generates the prompt for notebook overview (summary + 3 questions)
-func notebookOverviewPrompt() string {
+func notebookOverviewPrompt(lang string) string {
+	if lang == LangEN {
+		return notebookOverviewPromptEN()
+	}
 	return `你是一个专业的笔记本内容分析师。请根据提供的所有来源材料，完成以下任务：
 **注意：无论来源是什么语言，请务必使用中文进行回复。**
 

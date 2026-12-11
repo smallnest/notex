@@ -118,7 +118,7 @@ func (a *Agent) GenerateTransformation(ctx context.Context, req *TransformationR
 	}
 
 	// Build prompt using f-string format (no Go template reserved names issue)
-	promptTemplate := getTransformationPromptWithStyle(req.Type, req.Style)
+	promptTemplate := getTransformationPromptWithStyle(req.Type, req.Style, req.Language)
 
 	prompt := prompts.NewPromptTemplate(
 		promptTemplate,
@@ -192,7 +192,7 @@ func (a *Agent) GenerateTransformation(ctx context.Context, req *TransformationR
 }
 
 // Chat performs a chat query with RAG
-func (a *Agent) Chat(ctx context.Context, store *Store, notebookID, sessionID, message string, history []ChatMessage) (*ChatResponse, error) {
+func (a *Agent) Chat(ctx context.Context, store *Store, notebookID, sessionID, message string, history []ChatMessage, lang string) (*ChatResponse, error) {
 	// Generate a unique message ID for this response
 	messageID := uuid.New().String()
 
@@ -239,14 +239,15 @@ func (a *Agent) Chat(ctx context.Context, store *Store, notebookID, sessionID, m
 	// Build context from retrieved documents
 	var contextBuilder strings.Builder
 	if len(docs) > 0 {
-		contextBuilder.WriteString("来源中的相关信息：\n\n")
+		contextBuilder.WriteString(pick(lang, "来源中的相关信息：\n\n", "Relevant information from the sources:\n\n"))
+		sourceLabel := pick(lang, "来源", "Source")
 		for i, doc := range docs {
-			contextBuilder.WriteString(fmt.Sprintf("[来源 %d] %s\n", i+1, doc.PageContent))
+			fmt.Fprintf(&contextBuilder, "[%s %d] %s\n", sourceLabel, i+1, doc.PageContent)
 			// Use source_name from metadata for context display
 			if sourceName, ok := doc.Metadata["source_name"].(string); ok {
-				contextBuilder.WriteString(fmt.Sprintf("来源: %s\n\n", sourceName))
+				fmt.Fprintf(&contextBuilder, "%s: %s\n\n", sourceLabel, sourceName)
 			} else if sourceName, ok := doc.Metadata["source"].(string); ok {
-				contextBuilder.WriteString(fmt.Sprintf("来源: %s\n\n", sourceName))
+				fmt.Fprintf(&contextBuilder, "%s: %s\n\n", sourceLabel, sourceName)
 			}
 		}
 	}
@@ -261,9 +262,9 @@ func (a *Agent) Chat(ctx context.Context, store *Store, notebookID, sessionID, m
 		if i >= maxHistory {
 			break
 		}
-		role := "用户"
+		role := pick(lang, "用户", "User")
 		if msg.Role == "assistant" {
-			role = "助手"
+			role = pick(lang, "助手", "Assistant")
 		}
 		historyBuilder.WriteString(fmt.Sprintf("%s: %s\n", role, msg.Content))
 	}
@@ -281,7 +282,7 @@ func (a *Agent) Chat(ctx context.Context, store *Store, notebookID, sessionID, m
 
 	// Create RAG prompt using Go template format
 	promptTemplate := prompts.NewPromptTemplate(
-		chatSystemPrompt(),
+		chatSystemPrompt(lang),
 		[]string{"summary", "history", "context", "question"},
 	)
 	promptTemplate.TemplateFormat = prompts.TemplateFormatGoTemplate
@@ -381,7 +382,8 @@ func (a *Agent) ParsePPTSlides(content string) []Slide {
 			lower := strings.ToLower(slideContent)
 			if strings.Contains(lower, "叙事目标") ||
 				strings.Contains(lower, "narrative goal") ||
-				strings.Contains(lower, "关键内容") {
+				strings.Contains(lower, "关键内容") ||
+				strings.Contains(lower, "key content") {
 				slides = append(slides, Slide{
 					Style:   style,
 					Content: slideContent,
@@ -498,7 +500,7 @@ func (a *Agent) GenerateSummary(ctx context.Context, sources []Source, length st
 }
 
 // GenerateNotebookOverview generates a summary and 3 deep questions from all sources
-func (a *Agent) GenerateNotebookOverview(ctx context.Context, sources []Source) (*NotebookOverviewResponse, error) {
+func (a *Agent) GenerateNotebookOverview(ctx context.Context, sources []Source, lang string) (*NotebookOverviewResponse, error) {
 	golog.Infof("[GenerateNotebookOverview] Start - sourceCount: %d", len(sources))
 
 	// Build context from sources
@@ -527,7 +529,7 @@ func (a *Agent) GenerateNotebookOverview(ctx context.Context, sources []Source) 
 
 	// Build prompt
 	promptTemplate := prompts.NewPromptTemplate(
-		notebookOverviewPrompt(),
+		notebookOverviewPrompt(lang),
 		[]string{"sources"},
 	)
 	promptTemplate.TemplateFormat = prompts.TemplateFormatGoTemplate

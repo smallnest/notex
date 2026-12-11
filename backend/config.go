@@ -66,6 +66,10 @@ type Config struct {
 	// Demo settings
 	AllowMultipleNotesOfSameType bool
 
+	// Default UI and generated-content language: "zh", "en", or "" (auto: the
+	// UI follows the browser language; API calls without a language use Chinese)
+	DefaultLanguage string
+
 	// LangSmith tracing (optional)
 	LangChainAPIKey  string
 	LangChainProject string
@@ -142,6 +146,7 @@ func LoadConfig() Config {
 		EnableVoskTranscriber:        getEnvBool("ENABLE_VOSK_TRANSCRIBER", false),
 		VoskModelPath:                getEnv("VOSK_MODEL_PATH", "/usr/local/share/vosk-model-en"),
 		AllowMultipleNotesOfSameType: getEnvBool("ALLOW_MULTIPLE_NOTES_OF_SAME_TYPE", true),
+		DefaultLanguage:              normalizeLang(getEnv("DEFAULT_LANGUAGE", "")),
 		LangChainAPIKey:              getEnv("LANGCHAIN_API_KEY", ""),
 		LangChainProject:             getEnv("LANGCHAIN_PROJECT", "notex"),
 

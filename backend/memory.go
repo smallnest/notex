@@ -126,7 +126,7 @@ func NewMemoryManagerWithConfig(store *Store, llm llms.Model, config MemoryConfi
 
 // GetConversationHistory retrieves and processes conversation history for a session
 // It implements a sliding window + summary strategy based on bytes size
-func (m *MemoryManager) GetConversationHistory(ctx context.Context, sessionID, currentQuery string) ([]ChatMessage, string, error) {
+func (m *MemoryManager) GetConversationHistory(ctx context.Context, sessionID, currentQuery, lang string) ([]ChatMessage, string, error) {
 	// 1. Retrieve all historical messages and metadata from GetChatSession (avoid duplicate queries)
 	session, err := m.store.GetChatSession(ctx, sessionID)
 	if err != nil {
@@ -169,7 +169,7 @@ func (m *MemoryManager) GetConversationHistory(ctx context.Context, sessionID, c
 		if compressedBytes >= m.config.BytesThreshold && m.llm != nil {
 			golog.Infof("[MemoryManager] Bytes %d still >= threshold after sliding window, generating summary", compressedBytes)
 
-			newSummary, err := m.generateSummary(ctx, compressedMessages)
+			newSummary, err := m.generateSummary(ctx, compressedMessages, lang)
 			if err != nil {
 				golog.Warnf("[MemoryManager] Failed to generate summary: %v", err)
 			} else {
@@ -199,10 +199,10 @@ func (m *MemoryManager) GetConversationHistory(ctx context.Context, sessionID, c
 
 // generateSummary generates an intelligent summary of the conversation history
 // It captures user intent, decisions, action items, and key topics
-func (m *MemoryManager) generateSummary(ctx context.Context, messages []ChatMessage) (string, error) {
+func (m *MemoryManager) generateSummary(ctx context.Context, messages []ChatMessage, lang string) (string, error) {
 	if m.llm == nil {
 		// Fallback: return simple message count if no LLM available
-		return fmt.Sprintf("对话包含%d条消息", len(messages)), nil
+		return fmt.Sprintf(pick(lang, "对话包含%d条消息", "Conversation contains %d messages"), len(messages)), nil
 	}
 
 	// Build history text for summary generation
@@ -210,26 +210,38 @@ func (m *MemoryManager) generateSummary(ctx context.Context, messages []ChatMess
 	maxMessagesForSummary := minInt(len(messages), 30)
 
 	var historyText strings.Builder
-	historyText.WriteString("请用中文总结以下对话，重点包括：\n")
-	historyText.WriteString("1. 用户的主要需求和目标\n")
-	historyText.WriteString("2. 讨论的关键主题和话题\n")
-	historyText.WriteString("3. 重要的决定或结论\n")
-	historyText.WriteString("4. 待办事项或行动项\n")
-	historyText.WriteString("5. 引用的主要来源或资料\n\n")
-	historyText.WriteString("对话历史：\n")
+	if lang == LangEN {
+		historyText.WriteString("Summarise the following conversation in English, focusing on:\n")
+		historyText.WriteString("1. The user's main needs and goals\n")
+		historyText.WriteString("2. Key themes and topics discussed\n")
+		historyText.WriteString("3. Important decisions or conclusions\n")
+		historyText.WriteString("4. To-dos or action items\n")
+		historyText.WriteString("5. Main sources or material cited\n\n")
+		historyText.WriteString("Conversation history:\n")
+	} else {
+		historyText.WriteString("请用中文总结以下对话，重点包括：\n")
+		historyText.WriteString("1. 用户的主要需求和目标\n")
+		historyText.WriteString("2. 讨论的关键主题和话题\n")
+		historyText.WriteString("3. 重要的决定或结论\n")
+		historyText.WriteString("4. 待办事项或行动项\n")
+		historyText.WriteString("5. 引用的主要来源或资料\n\n")
+		historyText.WriteString("对话历史：\n")
+	}
 
 	for i := len(messages) - maxMessagesForSummary; i < len(messages); i++ {
 		msg := messages[i]
-		role := "用户"
+		role := pick(lang, "用户", "User")
 		if msg.Role == "assistant" {
-			role = "助手"
+			role = pick(lang, "助手", "Assistant")
 		}
 		historyText.WriteString(fmt.Sprintf("%s: %s\n", role, msg.Content))
 	}
 
 	// Enhanced summary prompt template
 	promptTemplate := prompts.NewPromptTemplate(
-		historyText.String()+"\n\n总结（请用简洁的中文，避免使用markdown标记）：",
+		historyText.String()+pick(lang,
+			"\n\n总结（请用简洁的中文，避免使用markdown标记）：",
+			"\n\nSummary (in concise English, without markdown formatting):"),
 		[]string{},
 	)
 	promptTemplate.TemplateFormat = prompts.TemplateFormatGoTemplate
@@ -445,23 +457,33 @@ func (m *MemoryManager) GetStats(ctx context.Context, sessionID string) (map[str
 }
 
 // GenerateTitle generates a short title for a chat session based on the first user message
-func (m *MemoryManager) GenerateTitle(ctx context.Context, firstUserMessage string) (string, error) {
+func (m *MemoryManager) GenerateTitle(ctx context.Context, firstUserMessage, lang string) (string, error) {
+	// Max title length in runes: 15 Chinese characters, or roughly 6 English words
+	maxRunes := 15
+	if lang == LangEN {
+		maxRunes = 40
+	}
+
 	if m.llm == nil {
 		// Fallback: truncate the message if no LLM available (use rune-based slicing)
 		runes := []rune(firstUserMessage)
-		if len(runes) > 15 {
-			return string(runes[:15]) + "...", nil
+		if len(runes) > maxRunes {
+			return string(runes[:maxRunes]) + "...", nil
 		}
 		return firstUserMessage, nil
 	}
 
 	// Generate a short, concise title
 	promptTemplate := prompts.NewPromptTemplate(
-		`根据以下用户问题，生成一个简短的会话标题（最多15个汉字，不要使用标点符号）：
+		pick(lang, `根据以下用户问题，生成一个简短的会话标题（最多15个汉字，不要使用标点符号）：
 
 用户问题：{{.message}}
 
-标题：`,
+标题：`, `Write a short title for a chat session based on the user question below (at most 6 words, no punctuation):
+
+User question: {{.message}}
+
+Title:`),
 		[]string{"message"},
 	)
 	promptTemplate.TemplateFormat = prompts.TemplateFormatGoTemplate
@@ -489,13 +511,13 @@ func (m *MemoryManager) GenerateTitle(ctx context.Context, firstUserMessage stri
 
 	// Truncate if too long (use rune-based slicing for multi-byte characters)
 	runes := []rune(title)
-	if len(runes) > 15 {
-		runes = runes[:15]
+	if len(runes) > maxRunes {
+		runes = runes[:maxRunes]
 	}
-	title = string(runes)
+	title = strings.TrimSpace(string(runes))
 
 	if title == "" {
-		return "新对话", nil
+		return pick(lang, "新对话", "New Chat"), nil
 	}
 
 	return title, nil
