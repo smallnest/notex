@@ -124,6 +124,7 @@ type TransformationRequest struct {
 	Length    string   `json:"length"`     // "short", "medium", "long"
 	Format    string   `json:"format"`     // "markdown", "bullet_points", "paragraphs"
 	Style     string   `json:"style"`      // Style for infographic generation (e.g., "craft-handmade", "claymation")
+	Language  string   `json:"language"`   // Output language: "zh" or "en" (empty = server default)
 }
 
 // TransformationResponse represents the response from a transformation

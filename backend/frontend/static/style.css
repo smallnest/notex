@@ -4679,3 +4679,28 @@ body {
     margin-top: 4px;
     line-height: 1.4;
 }
+
+/* Language switch */
+.btn-lang-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 var(--space-sm);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.btn-lang-switch:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}

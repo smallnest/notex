@@ -152,44 +152,44 @@ class OpenNotebook {
 
         // Note type name mapping
         this.noteTypeNameMap = {
-            summary: '摘要',
-            faq: '常见问题',
-            study_guide: '学习指南',
-            outline: '大纲',
-            podcast: '播客',
-            timeline: '时间线',
-            glossary: '术语表',
-            quiz: '测验',
-            mindmap: '思维导图',
-            infograph: '信息图',
-            ppt: '幻灯片',
-            insight: '洞察报告',
-            data_table: '数据表格',
-            data_chart: '数据图表'
+            summary: t('noteType.summary'),
+            faq: t('noteType.faq'),
+            study_guide: t('noteType.study_guide'),
+            outline: t('noteType.outline'),
+            podcast: t('noteType.podcast'),
+            timeline: t('noteType.timeline'),
+            glossary: t('noteType.glossary'),
+            quiz: t('noteType.quiz'),
+            mindmap: t('noteType.mindmap'),
+            infograph: t('noteType.infograph'),
+            ppt: t('noteType.ppt'),
+            insight: t('noteType.insight'),
+            data_table: t('noteType.data_table'),
+            data_chart: t('noteType.data_chart')
         };
 
         // Prompt scenarios data - 预定义提示场景
         this.promptScenarios = [
-            { icon: 'search', display_text: '总结核心观点', prompt: '总结这篇文章的核心观点' },
-            { icon: 'question', display_text: '列出3个关键问题', prompt: '列出3个关于本文的关键问题' },
-            { icon: 'lightbulb', display_text: '概念解释', prompt: '解释文中的重要概念' },
-            { icon: 'compare', display_text: '观点对比', prompt: '对比文中的不同观点' },
-            { icon: 'action', display_text: '可行建议', prompt: '给出具体可行的建议' },
-            { icon: 'detail', display_text: '深入分析', prompt: '深入分析某个具体部分' },
-            { icon: 'example', display_text: '提供更多例子', prompt: '提供更多相关例子' },
-            { icon: 'simplify', display_text: '简单解释复杂概念', prompt: '用简单的话解释复杂概念' },
-            { icon: 'extend', display_text: '话题扩展', prompt: '扩展这个话题' },
-            { icon: 'creative', display_text: '从不同角度思考', prompt: '从不同角度思考' },
-            { icon: 'expert', display_text: '专家综合器', prompt: '你是一位拥有 15 年经验的 [领域] 专家。分析这些资料，并找出该领域从业者会立即识别为突破性进展的 3 个核心见解。对于每个见解，解释它为什么重要，以及它挑战了哪些传统观念。' },
-            { icon: 'conflict', display_text: '矛盾猎人', prompt: '比较这些来源，并找出它们相互矛盾的所有点。对于每个矛盾，解释哪个来源有更强的证据以及原因。如果两者都可信，解释可能解释分歧的因素。' },
-            { icon: 'blueprint', display_text: '实施蓝图', prompt: '提取所有来源中提到的可执行步骤、工具、框架和技术。将它们组织成一个包含每个步骤的先决条件、预期结果和潜在陷阱的逐步实施计划。' },
-            { icon: 'generate', display_text: '问题生成器', prompt: '根据这些来源，生成 15 个专家会问但来源未回答的问题。优先考虑那些将推动领域发展或揭示当前理解中关键空白的问题。' },
-            { icon: 'assumption', display_text: '假设挖掘器', prompt: '识别这些来源中每一个未明确说明的假设。对于每个假设，评估其重要性（1-10）以及其错误的可能程度。解释如果该假设是错误的，情况会有何变化。' },
-            { icon: 'framework', display_text: '框架构建器', prompt: '创建一个综合框架，整合这些来源中的所有概念。包括：关键组件、组件之间的关系、应用的决策树以及框架失效的边缘情况。' },
-            { icon: 'evidence', display_text: '证据映射器', prompt: '对于这些来源中的每项主要声明，提取支持证据并评估其强度（轶事性、相关性、实验性、元分析）。标记那些证据薄弱但以高置信度陈述的声明。' },
-            { icon: 'users', display_text: '利益相关者翻译', prompt: '将这些来源的见解翻译给三个不同的受众：[高管、工程师、最终用户]。针对每个受众，关注他们特别关心的内容，并使用他们能立即理解的语言/示例。' },
-            { icon: 'timeline', display_text: '时间线构建器', prompt: '从这些来源中提取所有日期、事件、里程碑和时间参考。构建一个全面的 时间线，展示该领域/主题是如何演变的。识别进度显著加快的加速点。' },
-            { icon: 'weakness', display_text: '弱点探测器', prompt: '扮演一个严厉的同行评审员。识别这些来源中的每一个方法论缺陷、逻辑漏洞、过度主张和不支持的大跃进。对于每一个弱点，建议需要哪些补充证据来加强论点。' }
+            { icon: 'search', display_text: t('scenario.search.label'), prompt: t('scenario.search.prompt') },
+            { icon: 'question', display_text: t('scenario.question.label'), prompt: t('scenario.question.prompt') },
+            { icon: 'lightbulb', display_text: t('scenario.lightbulb.label'), prompt: t('scenario.lightbulb.prompt') },
+            { icon: 'compare', display_text: t('scenario.compare.label'), prompt: t('scenario.compare.prompt') },
+            { icon: 'action', display_text: t('scenario.action.label'), prompt: t('scenario.action.prompt') },
+            { icon: 'detail', display_text: t('scenario.detail.label'), prompt: t('scenario.detail.prompt') },
+            { icon: 'example', display_text: t('scenario.example.label'), prompt: t('scenario.example.prompt') },
+            { icon: 'simplify', display_text: t('scenario.simplify.label'), prompt: t('scenario.simplify.prompt') },
+            { icon: 'extend', display_text: t('scenario.extend.label'), prompt: t('scenario.extend.prompt') },
+            { icon: 'creative', display_text: t('scenario.creative.label'), prompt: t('scenario.creative.prompt') },
+            { icon: 'expert', display_text: t('scenario.expert.label'), prompt: t('scenario.expert.prompt') },
+            { icon: 'conflict', display_text: t('scenario.conflict.label'), prompt: t('scenario.conflict.prompt') },
+            { icon: 'blueprint', display_text: t('scenario.blueprint.label'), prompt: t('scenario.blueprint.prompt') },
+            { icon: 'generate', display_text: t('scenario.generate.label'), prompt: t('scenario.generate.prompt') },
+            { icon: 'assumption', display_text: t('scenario.assumption.label'), prompt: t('scenario.assumption.prompt') },
+            { icon: 'framework', display_text: t('scenario.framework.label'), prompt: t('scenario.framework.prompt') },
+            { icon: 'evidence', display_text: t('scenario.evidence.label'), prompt: t('scenario.evidence.prompt') },
+            { icon: 'users', display_text: t('scenario.users.label'), prompt: t('scenario.users.prompt') },
+            { icon: 'timeline', display_text: t('scenario.timeline.label'), prompt: t('scenario.timeline.prompt') },
+            { icon: 'weakness', display_text: t('scenario.weakness.label'), prompt: t('scenario.weakness.prompt') }
         ];
 
         this.init();
@@ -232,7 +232,7 @@ class OpenNotebook {
     // Load public notebook by token
     async loadPublicNotebook(token) {
         try {
-            this.setStatus('加载公开笔记本...');
+            this.setStatus(t('status.loadingPublic'));
 
             const [notebook, sources, notes] = await Promise.all([
                 fetch(`/public/notebooks/${token}`).then(r => {
@@ -265,10 +265,10 @@ class OpenNotebook {
             this.setReadOnlyMode(true);
 
             this.switchView('workspace');
-            this.setStatus('公开笔记本: ' + notebook.name);
+            this.setStatus(t('status.publicNotebook', { name: notebook.name }));
         } catch (error) {
             console.error('Failed to load public notebook:', error);
-            this.showError('加载公开笔记本失败');
+            this.showError(t('error.loadPublic'));
             this.switchView('landing');
         }
     }
@@ -286,7 +286,7 @@ class OpenNotebook {
         await this.loadNotebooks();
 
         // Clear status
-        this.setStatus('就绪');
+        this.setStatus(t('status.ready'));
 
         // Switch to landing view
         this.switchView('landing');
@@ -350,7 +350,7 @@ class OpenNotebook {
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M5 9l2-2 2 2m-4 0l2-2 2-2"/>
                 </svg>
-                <span>公开</span>
+                <span>${t('notebook.publicBadge')}</span>
             `;
             nameDisplay.parentNode.appendChild(badge);
         }
@@ -370,7 +370,7 @@ class OpenNotebook {
                 return true;  // Notebook found and loaded
             } else {
                 // Notebook not found or user doesn't have access
-                this.setStatus('笔记本不存在或无权访问', true);
+                this.setStatus(t('error.notebookNotFound'), true);
                 return false;  // Notebook not found
             }
         }
@@ -404,10 +404,10 @@ class OpenNotebook {
             console.warn('[InfographStyles] Failed to load styles:', error);
             // Use fallback styles
             this.infographStyles = [
-                { id: 'craft-handmade', name: '手绘纸艺风格', description: '手绘和纸艺美学，温暖有机的感觉' },
-                { id: 'cyberpunk-neon', name: '赛博朋克霓虹风格', description: '深色背景上的霓虹发光效果，未来主义美学' },
-                { id: 'kawaii', name: '日系可爱风格', description: '日式可爱风格，大眼睛和柔和色调' },
-                { id: 'technical-schematic', name: '工程蓝图风格', description: '工程技术图纸，精确的几何线条' },
+                { id: 'craft-handmade', name: t('style.fallback.craft-handmade.name'), description: t('style.fallback.craft-handmade.desc') },
+                { id: 'cyberpunk-neon', name: t('style.fallback.cyberpunk-neon.name'), description: t('style.fallback.cyberpunk-neon.desc') },
+                { id: 'kawaii', name: t('style.fallback.kawaii.name'), description: t('style.fallback.kawaii.desc') },
+                { id: 'technical-schematic', name: t('style.fallback.technical-schematic.name'), description: t('style.fallback.technical-schematic.desc') },
             ];
             this.infographStylesLoaded = true;
         }
@@ -454,9 +454,9 @@ class OpenNotebook {
         defaultItem.innerHTML = `
             <div class="style-item-name">
                 ${this.selectedInfographStyle === null ? '<span class="check-icon">✓</span>' : ''}
-                默认风格
+                ${t('style.default')}
             </div>
-            <div class="style-item-desc">使用系统默认的手绘纸艺风格</div>
+            <div class="style-item-desc">${t('style.defaultDesc')}</div>
         `;
         list.prepend(defaultItem);
 
@@ -489,9 +489,9 @@ class OpenNotebook {
         if (stylePickerBtn) {
             if (styleId) {
                 const style = this.infographStyles.find(s => s.id === styleId);
-                stylePickerBtn.title = `风格: ${style ? style.name : styleId}`;
+                stylePickerBtn.title = t('style.current', { name: style ? style.name : styleId });
             } else {
-                stylePickerBtn.title = '选择风格';
+                stylePickerBtn.title = t('style.choose');
             }
         }
 
@@ -736,8 +736,8 @@ class OpenNotebook {
             clearTimeout(id);
 
             if (!response.ok) {
-                const error = await response.json().catch(() => ({ error: '请求失败' }));
-                throw new Error(error.error || '请求失败');
+                const error = await response.json().catch(() => ({ error: t('error.requestFailed') }));
+                throw new Error(error.error || t('error.requestFailed'));
             }
 
             if (response.status === 204) {
@@ -748,7 +748,7 @@ class OpenNotebook {
         } catch (error) {
             clearTimeout(id);
             if (error.name === 'AbortError') {
-                throw new Error('请求超时，请稍后重试');
+                throw new Error(t('error.timeout'));
             }
             throw error;
         }
@@ -792,14 +792,14 @@ class OpenNotebook {
                 'google': 'Google'
             };
             const providerName = providerNames[this.currentUser.provider] || this.currentUser.provider;
-            const hashIdDisplay = this.currentUser.hash_id ? `用户ID: ${this.currentUser.hash_id}\n` : '';
-            const tooltipText = `登录方式: ${providerName}\n${hashIdDisplay}账号: ${this.currentUser.email}`;
+            const hashIdDisplay = this.currentUser.hash_id ? t('auth.userId', { id: this.currentUser.hash_id }) + '\n' : '';
+            const tooltipText = t('auth.tooltip', { provider: providerName, hashId: hashIdDisplay, email: this.currentUser.email });
 
             // Update landing page
             if (btnLogin) btnLogin.classList.add('hidden');
             if (userProfile) userProfile.classList.remove('hidden');
             if (userAvatar) {
-                userAvatar.src = this.currentUser.avatar_url;
+                this.setAvatar(userAvatar, this.currentUser);
                 userAvatar.title = tooltipText;
             }
             if (userName) userName.textContent = this.currentUser.name;
@@ -808,7 +808,7 @@ class OpenNotebook {
             if (btnLoginWorkspace) btnLoginWorkspace.classList.add('hidden');
             if (userProfileWorkspace) userProfileWorkspace.classList.remove('hidden');
             if (userAvatarWorkspace) {
-                userAvatarWorkspace.src = this.currentUser.avatar_url;
+                this.setAvatar(userAvatarWorkspace, this.currentUser);
                 userAvatarWorkspace.title = tooltipText;
             }
             if (userNameWorkspace) userNameWorkspace.textContent = this.currentUser.name;
@@ -821,6 +821,21 @@ class OpenNotebook {
             if (btnLoginWorkspace) btnLoginWorkspace.classList.remove('hidden');
             if (userProfileWorkspace) userProfileWorkspace.classList.add('hidden');
         }
+    }
+
+    // Show the user's avatar, or an initials badge when there is no URL
+    // (e.g. the test account) or the image fails to load
+    setAvatar(img, user) {
+        const initial = ((user.name || user.email || '?').trim()[0] || '?').toUpperCase();
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">` +
+            `<rect width="28" height="28" fill="#07c160"/>` +
+            `<text x="14" y="19" font-family="sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">${initial.replace(/[<>&"]/g, '')}</text></svg>`;
+        const fallback = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = fallback;
+        };
+        img.src = user.avatar_url || fallback;
     }
 
     handleLogin() {
@@ -839,7 +854,7 @@ class OpenNotebook {
             modal.innerHTML = `
                 <div class="login-modal-content">
                     <div class="login-modal-header">
-                        <h3>选择登录方式</h3>
+                        <h3>${t('auth.chooseMethod')}</h3>
                         <button class="btn-close-login" id="btnCloseLoginModal">×</button>
                     </div>
                     <div class="login-modal-body">
@@ -847,7 +862,7 @@ class OpenNotebook {
                             <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
                                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
                             </svg>
-                            使用 GitHub 登录
+                            ${t('auth.withGithub')}
                         </button>
                         <button class="btn-login-provider" id="btnLoginGoogle">
                             <svg width="20" height="20" viewBox="0 0 16 16">
@@ -856,13 +871,13 @@ class OpenNotebook {
                                 <path fill="#FBBC05" d="M3.65 9.52c-.16-.46-.25-.95-.25-1.47s.09-1.01.25-1.47V4.48H1.11C.4 5.87 0 7.39 0 8s.4 2.13 1.11 3.52l2.54-2z"/>
                                 <path fill="#EA4335" d="M8 3.24c1.14 0 2.17.39 2.98 1.15l2.2-2.2C11.83.87 10.07 0 8 0 4.99 0 2.38 2.11 1.11 4.48l2.54 2.26c.61-1.82 2.33-3.5 4.35-3.5z"/>
                             </svg>
-                            使用 Google 登录
+                            ${t('auth.withGoogle')}
                         </button>
                         <button class="btn-login-provider btn-test-login" id="btnLoginTest" style="display: none;">
                             <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
                                 <path d="M8 0C3.58 0 0 3.58 0 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm1 12H7V7h2v5zm0-6H7V4h2v2z"/>
                             </svg>
-                            使用测试账号登录
+                            ${t('auth.withTest')}
                         </button>
                     </div>
                 </div>
@@ -931,10 +946,10 @@ class OpenNotebook {
             document.cookie = `token=${this.token}; path=/; SameSite=Lax`;
 
             await this.initAuth();
-            this.setStatus('测试账号登录成功');
+            this.setStatus(t('auth.testLoginSuccess'));
         } catch (error) {
             console.error('Test login failed:', error);
-            this.showError('测试登录失败: ' + error.message);
+            this.showError(t('error.testLogin', { msg: error.message }));
         }
     }
 
@@ -1033,7 +1048,7 @@ class OpenNotebook {
             if (error.message && !error.message.includes('401')) {
                 console.warn('用户未登录，跳过私有笔记本加载');
             } else {
-                this.showError('加载笔记本失败');
+                this.showError(t('error.loadNotebooks'));
             }
         }
     }
@@ -1057,8 +1072,8 @@ class OpenNotebook {
                         <line x1="20" y1="24" x2="44" y2="24"/>
                         <line x1="20" y1="32" x2="40" y2="32"/>
                     </svg>
-                    <p>开启你的知识之旅</p>
-                    <button class="btn-primary" onclick="app.showNewNotebookModal()">创建第一个笔记本</button>
+                    <p>${t('landing.emptyTitle')}</p>
+                    <button class="btn-primary" onclick="app.showNewNotebookModal()">${t('landing.createFirst')}</button>
                 </div>
             `;
             return;
@@ -1070,11 +1085,11 @@ class OpenNotebook {
 
             card.dataset.id = nb.id;
             card.querySelector('.notebook-card-name').textContent = nb.name;
-            card.querySelector('.notebook-card-desc').textContent = nb.description || '暂无描述';
+            card.querySelector('.notebook-card-desc').textContent = nb.description || t('notebook.noDescription');
 
             // 直接使用从 API 获取的统计信息
-            card.querySelector('.stat-sources').textContent = `${nb.source_count || 0} 来源`;
-            card.querySelector('.stat-notes').textContent = `${nb.note_count || 0} 笔记`;
+            card.querySelector('.stat-sources').textContent = t('count.sources', { n: nb.source_count || 0 });
+            card.querySelector('.stat-notes').textContent = t('count.notes', { n: nb.note_count || 0 });
             card.querySelector('.stat-date').textContent = this.formatDate(nb.created_at);
 
             // 更新分享按钮状态
@@ -1082,10 +1097,10 @@ class OpenNotebook {
             if (shareCardBtn) {
                 if (nb.is_public) {
                     shareCardBtn.classList.add('active');
-                    shareCardBtn.setAttribute('title', '已公开');
+                    shareCardBtn.setAttribute('title', t('share.isPublic'));
                 } else {
                     shareCardBtn.classList.remove('active');
-                    shareCardBtn.setAttribute('title', '分享');
+                    shareCardBtn.setAttribute('title', t('share.share'));
                 }
 
                 // Share button event
@@ -1104,7 +1119,7 @@ class OpenNotebook {
             const deleteCardBtn = card.querySelector('.btn-delete-card');
             deleteCardBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (confirm('确定要删除此笔记本吗？')) {
+                if (confirm(t('confirm.deleteNotebook'))) {
                     this.deleteNotebook(nb.id);
                 }
             });
@@ -1166,8 +1181,8 @@ class OpenNotebook {
                     <h3 class="public-showcase-card-title">${this.escapeHtml(nb.name)}</h3>
                     <div class="public-showcase-card-footer">
                         <div class="public-showcase-card-stats">
-                            <span>${nb.source_count || 0} 来源</span>
-                            <span>${nb.note_count || 0} 笔记</span>
+                            <span>${t('count.sources', { n: nb.source_count || 0 })}</span>
+                            <span>${t('count.notes', { n: nb.note_count || 0 })}</span>
                         </div>
                         <span class="public-showcase-card-date">${this.formatDate(nb.created_at)}</span>
                     </div>
@@ -1343,17 +1358,17 @@ class OpenNotebook {
                     .trim();
 
                 card.innerHTML = `
-                    <button class="btn-delete-compact-note" title="删除笔记">
+                    <button class="btn-delete-compact-note" title="${t('note.delete')}">
                         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M4.5 4.5L9.5 9.5M9.5 4.5L4.5 9.5"/>
                         </svg>
                     </button>
                     <div class="note-type">${note.type}</div>
-                    <h4 class="note-title">${note.title}</h4>
+                    <h4 class="note-title">${localizeDefaultTitle(note.title)}</h4>
                     <p class="note-preview">${plainText}</p>
                     <div class="note-footer">
                         <span>${this.formatDate(note.created_at)}</span>
-                        <span>${note.source_ids?.length || 0} 来源</span>
+                        <span>${t('count.sources', { n: note.source_ids?.length || 0 })}</span>
                     </div>
                 `;
 
@@ -1361,7 +1376,7 @@ class OpenNotebook {
                 const deleteBtn = card.querySelector('.btn-delete-compact-note');
                 deleteBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    if (confirm('确定要删除此笔记吗？')) {
+                    if (confirm(t('confirm.deleteNote'))) {
                         this.deleteNote(note.id);
                     }
                 });
@@ -1395,11 +1410,11 @@ class OpenNotebook {
 
             card.innerHTML = `
                 <div class="note-type">${note.type}</div>
-                <h4 class="note-title">${note.title}</h4>
+                <h4 class="note-title">${localizeDefaultTitle(note.title)}</h4>
                 <p class="note-preview">${plainText}</p>
                 <div class="note-footer">
                     <span>${this.formatDate(note.created_at)}</span>
-                    <span>${note.source_ids?.length || 0} 来源</span>
+                    <span>${t('count.sources', { n: note.source_ids?.length || 0 })}</span>
                 </div>
             `;
 
@@ -1438,7 +1453,7 @@ class OpenNotebook {
             this.loadChatSessions()
         ]);
 
-        this.setStatus(`当前选择: ${this.currentNotebook.name}`);
+        this.setStatus(t('status.currentSelection', { name: this.currentNotebook.name }));
     }
 
     // 更新分享按钮状态
@@ -1448,10 +1463,10 @@ class OpenNotebook {
         if (!shareBtn || !this.currentNotebook) return;
 
         if (this.currentNotebook.is_public) {
-            shareText.textContent = '已公开';
+            shareText.textContent = t('share.isPublic');
             shareBtn.classList.add('active');
         } else {
-            shareText.textContent = '分享';
+            shareText.textContent = t('share.share');
             shareBtn.classList.remove('active');
         }
     }
@@ -1484,17 +1499,17 @@ class OpenNotebook {
         if (notebook.is_public) {
             statusIcon.className = 'status-icon public';
             statusIcon.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l2-2 2 2m-4 0l2-2 2-2"/></svg>';
-            statusText.textContent = '笔记本已公开';
+            statusText.textContent = t('share.statusPublic');
             linkSection.style.display = 'flex';
             linkInput.value = `${window.location.origin}/public/${notebook.public_token}`;
-            toggleBtn.textContent = '取消公开';
+            toggleBtn.textContent = t('share.makePrivate');
             toggleBtn.className = 'btn-secondary';
         } else {
             statusIcon.className = 'status-icon private';
             statusIcon.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="8" height="4" rx="1"/></svg>';
-            statusText.textContent = '笔记本未公开';
+            statusText.textContent = t('share.statusPrivate');
             linkSection.style.display = 'none';
-            toggleBtn.textContent = '公开笔记本';
+            toggleBtn.textContent = t('share.makePublic');
             toggleBtn.className = 'btn-primary';
         }
     }
@@ -1515,14 +1530,14 @@ class OpenNotebook {
         linkInput.setSelectionRange(0, 99999); // For mobile devices
 
         navigator.clipboard.writeText(linkInput.value).then(() => {
-            this.showToast('链接已复制到剪贴板', 'success');
+            this.showToast(t('share.linkCopied'), 'success');
         }).catch(() => {
             // Fallback
             try {
                 document.execCommand('copy');
-                this.showToast('链接已复制到剪贴板', 'success');
+                this.showToast(t('share.linkCopied'), 'success');
             } catch (err) {
-                this.showError('复制失败，请手动复制');
+                this.showError(t('error.copyManually'));
             }
         });
     }
@@ -1558,9 +1573,9 @@ class OpenNotebook {
             // 刷新笔记本列表
             this.renderNotebooks();
 
-            this.showToast(newPublicState ? '笔记本已公开' : '笔记本已取消公开', 'success');
+            this.showToast(newPublicState ? t('share.statusPublic') : t('share.nowPrivate'), 'success');
         } catch (error) {
-            this.showError(`操作失败: ${error.message}`);
+            this.showError(t('error.operationFailed', { msg: error.message }));
         }
     }
 
@@ -1613,7 +1628,7 @@ class OpenNotebook {
         const newName = nameInput.value.trim();
 
         if (!newName) {
-            this.showError('笔记本名称不能为空');
+            this.showError(t('error.notebookNameEmpty'));
             return;
         }
 
@@ -1623,7 +1638,7 @@ class OpenNotebook {
         }
 
         try {
-            this.showLoading('保存中...');
+            this.showLoading(t('common.saving'));
 
             const updated = await this.api(`/notebooks/${this.currentNotebook.id}`, {
                 method: 'PUT',
@@ -1651,7 +1666,7 @@ class OpenNotebook {
             document.getElementById('currentNotebookName').textContent = newName;
             this.cancelEditNotebookName();
             this.hideLoading();
-            this.setStatus('笔记本名称已更新');
+            this.setStatus(t('status.notebookRenamed'));
 
         } catch (error) {
             this.hideLoading();
@@ -1760,7 +1775,7 @@ class OpenNotebook {
         const form = e.target;
         const data = new FormData(form);
 
-        this.showLoading('处理中...');
+        this.showLoading(t('common.processing'));
 
         try {
             const notebook = await this.api('/notebooks', {
@@ -1807,7 +1822,7 @@ class OpenNotebook {
             this.renderNotebooks();
             this.updateFooter();
         } catch (error) {
-            this.showError('删除笔记本失败: ' + error.message);
+            this.showError(t('error.deleteNotebook', { msg: error.message }));
         }
     }
 
@@ -1822,8 +1837,8 @@ class OpenNotebook {
                     <line x1="28" y1="32" x2="40" y2="32"/>
                     <line x1="28" y1="40" x2="36" y2="40"/>
                 </svg>
-                <p>添加来源以开始</p>
-                <p class="empty-hint">支持 PDF, TXT, MD, DOCX, HTML</p>
+                <p>${t('source.emptyTitle')}</p>
+                <p class="empty-hint">${t('source.emptyHint')}</p>
             </div>
         `;
 
@@ -1834,8 +1849,8 @@ class OpenNotebook {
                     <path d="M12 4 L36 4 L40 8 L40 44 L12 44 Z"/>
                     <polyline points="36,4 36,8 40,8"/>
                 </svg>
-                <p>暂无笔记</p>
-                <p class="empty-hint">使用转换从来源生成笔记</p>
+                <p>${t('notes.emptyTitle')}</p>
+                <p class="empty-hint">${t('notes.emptyHint')}</p>
             </div>
         `;
 
@@ -1846,8 +1861,8 @@ class OpenNotebook {
                     <circle cx="20" cy="12" r="6"/>
                     <path d="M8 38 C8 28 14 22 20 22 C26 22 32 28 32 38"/>
                 </svg>
-                <h3>与来源对话</h3>
-                <p>询问关于笔记本内容的问题</p>
+                <h3>${t('chat.welcomeTitle')}</h3>
+                <p>${t('chat.welcomeHint')}</p>
             </div>
         `;
 
@@ -1886,8 +1901,8 @@ class OpenNotebook {
                 card.dataset.id = source.id;
                 card.dataset.status = source.status || 'completed';
                 card.querySelector('.source-type-badge').textContent = source.type;
-                card.querySelector('.source-name').textContent = source.name;
-                card.querySelector('.source-meta').textContent = this.formatFileSize(source.file_size) || '文本来源';
+                card.querySelector('.source-name').textContent = localizeSourceName(source.name);
+                card.querySelector('.source-meta').textContent = this.formatFileSize(source.file_size) || t('source.textSource');
                 card.querySelector('.chunk-count').textContent = source.chunk_count || 0;
 
                 // Add progress indicator for processing sources
@@ -1907,7 +1922,7 @@ class OpenNotebook {
                 if (source.status === 'error') {
                     const errorIndicator = document.createElement('div');
                     errorIndicator.className = 'source-error';
-                    errorIndicator.textContent = source.error_msg || '处理失败';
+                    errorIndicator.textContent = source.error_msg || t('source.failed');
                     card.appendChild(errorIndicator);
                 }
 
@@ -2003,8 +2018,8 @@ class OpenNotebook {
 
             card.dataset.id = source.id;
             card.querySelector('.source-type-badge').textContent = source.type;
-            card.querySelector('.source-name').textContent = source.name;
-            card.querySelector('.source-meta').textContent = this.formatFileSize(source.file_size) || '文本来源';
+            card.querySelector('.source-name').textContent = localizeSourceName(source.name);
+            card.querySelector('.source-meta').textContent = this.formatFileSize(source.file_size) || t('source.textSource');
             card.querySelector('.chunk-count').textContent = source.chunk_count || 0;
 
             const icon = this.getSourceIcon(source.type);
@@ -2046,7 +2061,7 @@ class OpenNotebook {
 
             item.dataset.id = note.id;
             item.querySelector('.note-type-badge').textContent = this.noteTypeNameMap[note.type] || note.type.toUpperCase();
-            item.querySelector('.note-title').textContent = note.title;
+            item.querySelector('.note-title').textContent = localizeDefaultTitle(note.title);
 
             const plainText = note.content
                 .replace(/^#+\s+/gm, '')
@@ -2059,7 +2074,7 @@ class OpenNotebook {
 
             item.querySelector('.note-preview').textContent = plainText;
             item.querySelector('.note-date').textContent = this.formatDate(note.created_at);
-            item.querySelector('.note-sources').textContent = `${note.source_ids?.length || 0} 来源`;
+            item.querySelector('.note-sources').textContent = t('count.sources', { n: note.source_ids?.length || 0 });
 
             // Remove delete button for public notebooks
             const deleteBtn = item.querySelector('.btn-delete-note');
@@ -2081,7 +2096,7 @@ class OpenNotebook {
 
     showAddSourceModal() {
         if (!this.currentNotebook) {
-            this.showError('请先选择一个笔记本');
+            this.showError(t('error.selectNotebook'));
             return;
         }
         document.getElementById('addSourceModal').classList.add('active');
@@ -2093,7 +2108,7 @@ class OpenNotebook {
         if (!files.length) return;
 
         if (!this.currentNotebook) {
-            this.showError('请先选择一个笔记本');
+            this.showError(t('error.selectNotebook'));
             return;
         }
 
@@ -2120,7 +2135,7 @@ class OpenNotebook {
                 // Start polling for status
                 this.pollSourceStatus(response.id);
             } catch (error) {
-                this.showError(`上传失败: ${file.name} - ${error.message}`);
+                this.showError(t('error.uploadFailed', { file: file.name, msg: error.message }));
             }
         }
 
@@ -2147,8 +2162,8 @@ class OpenNotebook {
         card.dataset.id = source.id;
         card.dataset.status = source.status || 'pending';
         card.querySelector('.source-type-badge').textContent = source.type;
-        card.querySelector('.source-name').textContent = source.name;
-        card.querySelector('.source-meta').textContent = this.formatFileSize(source.file_size) || '等待中...';
+        card.querySelector('.source-name').textContent = localizeSourceName(source.name);
+        card.querySelector('.source-meta').textContent = this.formatFileSize(source.file_size) || t('source.waiting');
         card.querySelector('.chunk-count').textContent = '0';
         
         const icon = this.getSourceIcon(source.type);
@@ -2300,13 +2315,13 @@ class OpenNotebook {
     getStatusText(status, progress) {
         switch (status) {
             case 'pending':
-                return '等待处理...';
+                return t('source.pending');
             case 'processing':
-                return `处理中... ${progress}%`;
+                return t('source.processingProgress', { progress });
             case 'completed':
-                return '完成 ✓';
+                return t('source.completed');
             case 'error':
-                return '处理失败';
+                return t('source.failed');
             default:
                 return `${progress}%`;
         }
@@ -2391,7 +2406,7 @@ class OpenNotebook {
         const form = e.target;
         const data = new FormData(form);
 
-        this.showLoading('处理中...');
+        this.showLoading(t('common.processing'));
 
         try {
             await this.api(`/notebooks/${this.currentNotebook.id}/sources`, {
@@ -2419,7 +2434,7 @@ class OpenNotebook {
         const form = e.target;
         const data = new FormData(form);
 
-        this.showLoading('获取网址内容中...');
+        this.showLoading(t('source.fetchingUrl'));
 
         try {
             await this.api(`/notebooks/${this.currentNotebook.id}/sources`, {
@@ -2461,7 +2476,7 @@ class OpenNotebook {
             await this.loadSources();
             await this.updateCurrentNotebookCounts();
         } catch (error) {
-            this.showError('移除来源失败');
+            this.showError(t('error.removeSource'));
         }
     }
 
@@ -2485,7 +2500,7 @@ class OpenNotebook {
             this.cache.set(cacheKey, notes);
             
             if (countHeader) {
-                countHeader.textContent = `笔记 (${notes.length})`;
+                countHeader.textContent = t('notes.header', { n: notes.length });
             }
 
             if (notes.length === 0) {
@@ -2495,8 +2510,8 @@ class OpenNotebook {
                             <path d="M12 4 L36 4 L40 8 L40 44 L12 44 Z"/>
                             <polyline points="36,4 36,8 40,8"/>
                         </svg>
-                        <p>暂无笔记</p>
-                        <p class="empty-hint">使用转换从来源生成笔记</p>
+                        <p>${t('notes.emptyTitle')}</p>
+                        <p class="empty-hint">${t('notes.emptyHint')}</p>
                     </div>
                 `;
                 return;
@@ -2510,7 +2525,7 @@ class OpenNotebook {
 
                 item.dataset.id = note.id;
                 item.querySelector('.note-type-badge').textContent = this.noteTypeNameMap[note.type] || note.type.toUpperCase();
-                item.querySelector('.note-title').textContent = note.title;
+                item.querySelector('.note-title').textContent = localizeDefaultTitle(note.title);
 
                 const plainText = note.content
                     .replace(/^#+\s+/gm, '')
@@ -2523,7 +2538,7 @@ class OpenNotebook {
 
                 item.querySelector('.note-preview').textContent = plainText;
                 item.querySelector('.note-date').textContent = this.formatDate(note.created_at);
-                item.querySelector('.note-sources').textContent = `${note.source_ids?.length || 0} 来源`;
+                item.querySelector('.note-sources').textContent = t('count.sources', { n: note.source_ids?.length || 0 });
 
                 const deleteBtn = item.querySelector('.btn-delete-note');
                 deleteBtn.addEventListener('click', () => {
@@ -2558,7 +2573,7 @@ class OpenNotebook {
         // 信息图错误提示 HTML
         let infographicErrorHTML = '';
         if (note.type === 'infograph' && note.metadata?.image_error) {
-            const fullPrompt = note.content + '\n\n**注意：无论来源是什么语言，请务必使用中文**';
+            const fullPrompt = note.content + '\n\n' + t('prompt.languageNote');
             const escapedPrompt = this.escapeHtml(fullPrompt);
             const escapedError = this.escapeHtml(note.metadata.image_error);
 
@@ -2571,12 +2586,12 @@ class OpenNotebook {
                             <line x1="10" y1="16" x2="10" y2="16"/>
                         </svg>
                         <div>
-                            <strong>图片生成失败</strong>
+                            <strong>${t('note.imageFailed')}</strong>
                             <p>${escapedError}</p>
                         </div>
                     </div>
                     <div class="error-banner-prompt">
-                        <strong>生成的 Prompt（可用于手动生成）：</strong>
+                        <strong>${t('note.generatedPrompt')}</strong>
                         <pre>${escapedPrompt}</pre>
                     </div>
                 </div>
@@ -2596,7 +2611,7 @@ class OpenNotebook {
             ? `<div class="infographic-container">
                  <img src="${infographicImageUrl}" alt="Infographic" class="infographic-image" onerror="console.error('Failed to load image:', this.src)">
                  <div class="infographic-actions">
-                    <a href="${infographicImageUrl}" target="_blank" class="btn-text">查看大图</a>
+                    <a href="${infographicImageUrl}" target="_blank" class="btn-text">${t('note.viewFull')}</a>
                  </div>
                </div>`
             : '';
@@ -2652,10 +2667,10 @@ class OpenNotebook {
                 <div class="note-view-header">
                     <div class="note-view-info">
                         <span class="note-view-type">${note.type}</span>
-                        <span class="note-view-title-text">${note.title}</span>
+                        <span class="note-view-title-text">${localizeDefaultTitle(note.title)}</span>
                     </div>
                     <div class="note-view-actions">
-                        <button class="btn-copy-note" id="btnCopyNote" title="复制 Markdown">
+                        <button class="btn-copy-note" id="btnCopyNote" title="${t('note.copyMarkdown')}">
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
                                 <rect x="3" y="3" width="10" height="10" rx="1"/>
                                 <path d="M7 3 L7 1 C7 1 13 1 13 1 L13 13 L11 13"/>
@@ -2832,7 +2847,7 @@ class OpenNotebook {
                             container.innerHTML = svg;
                             pre.parentNode.replaceChild(container, pre);
                         } catch (e) {
-                            pre.innerHTML = `<div style="color:red; font-size:12px; padding:10px;">渲染失败: ${renderErr.message}</div>`;
+                            pre.innerHTML = `<div style="color:red; font-size:12px; padding:10px;">${t('note.renderFailed', { msg: renderErr.message })}</div>`;
                         }
                     }
                 }
@@ -2947,9 +2962,9 @@ class OpenNotebook {
                     copyBtn.innerHTML = originalHTML;
                     copyBtn.classList.remove('copied');
                 }, 2000);
-                this.setStatus('已复制!');
+                this.setStatus(t('status.copied'));
             } catch (err) {
-                this.showError('复制失败');
+                this.showError(t('error.copyFailed'));
             }
         });
 
@@ -2989,7 +3004,7 @@ class OpenNotebook {
                 this.renderNotesCompactGrid();
             }
         } catch (error) {
-            this.showError('删除笔记失败');
+            this.showError(t('error.deleteNote'));
             // Reload to restore if deletion failed
             await this.loadNotes();
             this.renderNotesCompactGrid();
@@ -2999,7 +3014,7 @@ class OpenNotebook {
     // 转换方法
     async handleTransform(type, element) {
         if (!this.currentNotebook) {
-            this.showError('请先选择一个笔记本');
+            this.showError(t('error.selectNotebook'));
             return;
         }
 
@@ -3011,12 +3026,12 @@ class OpenNotebook {
 
         const sources = await this.api(`/notebooks/${this.currentNotebook.id}/sources`);
         if (sources.length === 0) {
-            this.showError('请先添加来源');
+            this.showError(t('error.addSourceFirst'));
             return;
         }
 
         const customPrompt = document.getElementById('customPrompt').value;
-        const typeName = this.noteTypeNameMap[type] || '内容';
+        const typeName = this.noteTypeNameMap[type] || t('note.contentFallback');
 
         // 1. 开始动画
         if (element) {
@@ -3029,9 +3044,9 @@ class OpenNotebook {
         const placeholder = template.content.cloneNode(true).querySelector('.note-item');
         
         placeholder.classList.add('placeholder');
-        placeholder.querySelector('.note-title').textContent = `正在生成${typeName}...`;
-        placeholder.querySelector('.note-preview').textContent = 'AI 正在分析您的来源并撰写笔记，请稍候...';
-        placeholder.querySelector('.note-date').textContent = '刚刚';
+        placeholder.querySelector('.note-title').textContent = t('note.generating', { type: typeName });
+        placeholder.querySelector('.note-preview').textContent = t('note.generatingHint');
+        placeholder.querySelector('.note-date').textContent = t('time.justNow');
         placeholder.querySelector('.note-type-badge').textContent = type.toUpperCase();
         
         // 占位符暂不显示删除按钮
@@ -3071,7 +3086,7 @@ class OpenNotebook {
             // 替换占位符内容
             placeholder.classList.remove('placeholder');
             placeholder.dataset.id = note.id;
-            placeholder.querySelector('.note-title').textContent = note.title;
+            placeholder.querySelector('.note-title').textContent = localizeDefaultTitle(note.title);
             
             const plainText = note.content
                 .replace(/^#+\s+/gm, '')
@@ -3083,7 +3098,7 @@ class OpenNotebook {
                 .trim();
             
             placeholder.querySelector('.note-preview').textContent = plainText;
-            placeholder.querySelector('.note-sources').textContent = `${note.source_ids?.length || 0} 来源`;
+            placeholder.querySelector('.note-sources').textContent = t('count.sources', { n: note.source_ids?.length || 0 });
 
             // 恢复删除按钮并绑定事件
             if (delBtn) {
@@ -3106,9 +3121,9 @@ class OpenNotebook {
 
             // 检查信息图生成是否失败
             if (type === 'infograph' && note.metadata?.image_error) {
-                this.showWarn(`信息图图片生成失败: ${note.metadata.image_error}\n\n生成的 prompt 可在笔记中查看`);
+                this.showWarn(t('note.infographImageFailed', { msg: note.metadata.image_error }));
             } else {
-                this.setStatus(`成功生成 ${typeName}`);
+                this.setStatus(t('note.generated', { type: typeName }));
             }
 
             // If type is insight, refresh sources list to show the injected insight report
@@ -3141,16 +3156,16 @@ class OpenNotebook {
 
             if (sessionList) {
                 if (this.chatSessions.length === 0) {
-                    sessionList.innerHTML = '<p class="text-muted">暂无对话历史</p>';
+                    sessionList.innerHTML = `<p class="text-muted">${t('chat.noHistory')}</p>`;
                 } else {
                     sessionList.innerHTML = sessions.map(session => `
                         <div class="chat-session-item ${session.id === this.currentChatSession ? 'active' : ''}"
                              data-session-id="${session.id}">
                             <div class="session-content">
-                                <div class="session-title">${session.title || '新对话'}</div>
+                                <div class="session-title">${localizeDefaultTitle(session.title) || t('chat.newChatTitle')}</div>
                                 <div class="session-time">${this.formatTime(session.updated_at)}</div>
                             </div>
-                            <button class="btn-delete-session" data-session-id="${session.id}" title="删除对话">
+                            <button class="btn-delete-session" data-session-id="${session.id}" title="${t('chat.delete')}">
                                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M2 4h10M5 4v8M9 4v8M3 4l1 9M11 4l-1 9"/>
                                 </svg>
@@ -3191,7 +3206,7 @@ class OpenNotebook {
     // Handle new chat session
     async handleNewChatSession() {
         if (!this.currentNotebook) {
-            this.showError('请先选择一个笔记本');
+            this.showError(t('error.selectNotebook'));
             return;
         }
 
@@ -3204,7 +3219,7 @@ class OpenNotebook {
                 this.currentChatSession = null;
                 this.switchPanelTab('chat');
                 this.showWelcomeMessage();
-                this.setStatus('已开始新对话');
+                this.setStatus(t('chat.started'));
                 return;
             }
         }
@@ -3213,7 +3228,7 @@ class OpenNotebook {
         this.currentChatSession = null;
         this.switchPanelTab('chat');
         this.showWelcomeMessage();
-        this.setStatus('已开始新对话');
+        this.setStatus(t('chat.started'));
     }
 
     // Show welcome message
@@ -3225,8 +3240,8 @@ class OpenNotebook {
                     <circle cx="20" cy="12" r="6"/>
                     <path d="M8 38 C8 28 14 22 20 22 C26 22 32 28 32 38"/>
                 </svg>
-                <h3>与来源对话</h3>
-                <p>询问关于笔记本内容的问题</p>
+                <h3>${t('chat.welcomeTitle')}</h3>
+                <p>${t('chat.welcomeHint')}</p>
             </div>
         `;
     }
@@ -3234,7 +3249,7 @@ class OpenNotebook {
     // Save current session
     async saveCurrentSession() {
         if (!this.currentNotebook) {
-            this.showError('请先选择一个笔记本');
+            this.showError(t('error.selectNotebook'));
             return;
         }
 
@@ -3244,19 +3259,19 @@ class OpenNotebook {
                 const chatMessages = document.getElementById('chatMessages');
                 const messages = chatMessages.querySelectorAll('.chat-message');
                 if (messages.length === 0) {
-                    this.setStatus('当前会话为空，无需保存');
+                    this.setStatus(t('chat.emptyNoSave'));
                     return;
                 }
                 await this.loadChatSessions();
-                this.setStatus('会话已保存');
+                this.setStatus(t('chat.saved'));
                 return;
             }
 
             // No current session - show message that empty session doesn't need saving
-            this.setStatus('当前会话为空，无需保存');
+            this.setStatus(t('chat.emptyNoSave'));
         } catch (error) {
             console.error('Failed to save session:', error);
-            this.showError(`保存失败: ${error.message}`);
+            this.showError(t('error.saveFailed', { msg: error.message }));
         }
     }
 
@@ -3294,18 +3309,18 @@ class OpenNotebook {
             container.scrollTop = container.scrollHeight;
         } catch (error) {
             console.error('加载对话消息失败:', error);
-            this.showError('加载对话消息失败');
+            this.showError(t('error.loadChatMessages'));
         }
     }
 
     // Handle delete session
     async handleDeleteSession(sessionId) {
         if (!this.currentNotebook) {
-            this.showError('请先选择一个笔记本');
+            this.showError(t('error.selectNotebook'));
             return;
         }
 
-        if (!confirm('确定要删除这个对话吗？')) {
+        if (!confirm(t('confirm.deleteChat'))) {
             return;
         }
 
@@ -3322,27 +3337,27 @@ class OpenNotebook {
 
             // Refresh session list
             this.loadChatSessions();
-            this.setStatus('对话已删除');
+            this.setStatus(t('chat.deleted'));
         } catch (error) {
             console.error('Failed to delete session:', error);
-            this.showError(`删除失败: ${error.message}`);
+            this.showError(t('error.deleteFailed', { msg: error.message }));
         }
     }
 
     // Handle clear all sessions
     async handleClearSessions() {
         if (!this.currentNotebook) {
-            this.showError('请先选择一个笔记本');
+            this.showError(t('error.selectNotebook'));
             return;
         }
 
         const sessions = this.chatSessions || [];
         if (sessions.length === 0) {
-            this.showError('暂无对话历史');
+            this.showError(t('chat.noHistory'));
             return;
         }
 
-        if (!confirm(`确定要清空所有对话历史吗？这将删除 ${sessions.length} 个对话。`)) {
+        if (!confirm(t('confirm.clearChats', { n: sessions.length }))) {
             return;
         }
 
@@ -3357,10 +3372,10 @@ class OpenNotebook {
 
             // Refresh session list
             this.loadChatSessions();
-            this.setStatus('对话历史已清空');
+            this.setStatus(t('chat.cleared'));
         } catch (error) {
             console.error('Failed to clear sessions:', error);
-            this.showError(`清空失败: ${error.message}`);
+            this.showError(t('error.clearFailed', { msg: error.message }));
         }
     }
 
@@ -3374,22 +3389,22 @@ class OpenNotebook {
 
         // Less than 1 minute
         if (diff < 60000) {
-            return '刚刚';
+            return t('time.justNow');
         }
 
         // Less than 1 hour
         if (diff < 3600000) {
-            return `${Math.floor(diff / 60000)}分钟前`;
+            return t('time.minutesAgo', { n: Math.floor(diff / 60000) });
         }
 
         // Less than 1 day
         if (diff < 86400000) {
-            return `${Math.floor(diff / 3600000)}小时前`;
+            return t('time.hoursAgo', { n: Math.floor(diff / 3600000) });
         }
 
         // Less than 7 days
         if (diff < 604800000) {
-            return `${Math.floor(diff / 86400000)}天前`;
+            return t('time.daysAgo', { n: Math.floor(diff / 86400000) });
         }
 
         // Otherwise show date
@@ -3447,7 +3462,7 @@ class OpenNotebook {
                         <line x1="16" y1="17" x2="8" y2="17"></line>
                         <polyline points="10 9 9 9 8 9"></polyline>
                     </svg>
-                    <span>笔记本概览</span>
+                    <span>${t('overview.title')}</span>
                 </div>
                 <div class="overview-content">${overview.summary}</div>
             `;
@@ -3465,7 +3480,7 @@ class OpenNotebook {
                         <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                         <path d="M12 17h.01"></path>
                     </svg>
-                    <span>探索问题</span>
+                    <span>${t('overview.questions')}</span>
                 </div>
             `;
 
@@ -3494,7 +3509,7 @@ class OpenNotebook {
         e.preventDefault();
 
         if (!this.currentNotebook) {
-            this.showError('请先选择一个笔记本');
+            this.showError(t('error.selectNotebook'));
             return;
         }
 
@@ -3508,11 +3523,11 @@ class OpenNotebook {
 
         const sources = await this.api(`/notebooks/${this.currentNotebook.id}/sources`);
         if (sources.length === 0) {
-            this.addMessage('assistant', '请先为笔记本添加一些来源。');
+            this.addMessage('assistant', t('chat.addSourcesFirst'));
             return;
         }
 
-        this.setStatus('思考中...');
+        this.setStatus(t('status.thinking'));
 
         try {
             const response = await this.api(`/notebooks/${this.currentNotebook.id}/chat`, {
@@ -3525,10 +3540,10 @@ class OpenNotebook {
 
             this.addMessage('assistant', response.message, response.sources, response.metadata);
             this.currentChatSession = response.session_id;
-            this.setStatus('就绪');
+            this.setStatus(t('status.ready'));
         } catch (error) {
-            this.addMessage('assistant', `错误: ${error.message}`);
-            this.setStatus('错误');
+            this.addMessage('assistant', t('chat.errorPrefix', { msg: error.message }));
+            this.setStatus(t('status.error'));
         }
     }
 
@@ -3545,7 +3560,7 @@ class OpenNotebook {
         message.dataset.role = role;
 
         const avatar = message.querySelector('.message-avatar');
-        avatar.textContent = role === 'assistant' ? 'AI' : '你';
+        avatar.textContent = role === 'assistant' ? 'AI' : t('chat.you');
 
         const messageText = message.querySelector('.message-text');
         if (role === 'assistant') {
@@ -3567,7 +3582,7 @@ class OpenNotebook {
                         <line x1="16" y1="17" x2="8" y2="17"></line>
                         <polyline points="10 9 9 9 8 9"></polyline>
                     </svg>
-                    <span>对话摘要</span>
+                    <span>${t('chat.summary')}</span>
                 </div>
                 <div class="summary-content">${metadata.conversation_summary}</div>
             `;
@@ -3604,7 +3619,7 @@ class OpenNotebook {
     }
 
     showLoading(text) {
-        document.getElementById('loadingText').textContent = text || '处理中...';
+        document.getElementById('loadingText').textContent = text || t('common.processing');
         document.getElementById('loadingOverlay').classList.add('active');
     }
 
@@ -3656,7 +3671,7 @@ class OpenNotebook {
     }
 
     showError(message) {
-        this.setStatus(`错误: ${message}`);
+        this.setStatus(t('chat.errorPrefix', { msg: message }));
         this.showToast(message, 'error');
     }
 
@@ -3667,7 +3682,7 @@ class OpenNotebook {
     updateFooter() {
         const sourceCount = document.querySelectorAll('.source-card').length;
         const noteCount = document.querySelectorAll('.note-item').length;
-        document.getElementById('footerStats').textContent = `${sourceCount} 来源 · ${noteCount} 笔记`;
+        document.getElementById('footerStats').textContent = t('footer.stats', { sources: sourceCount, notes: noteCount });
     }
 
     formatDate(dateString) {
@@ -3675,11 +3690,11 @@ class OpenNotebook {
         const now = new Date();
         const diff = now - date;
 
-        if (diff < 60000) return '刚刚';
-        if (diff < 3600000) return `${Math.floor(diff / 60000)}分钟前`;
-        if (diff < 86400000) return `${Math.floor(diff / 3600000)}小时前`;
+        if (diff < 60000) return t('time.justNow');
+        if (diff < 3600000) return t('time.minutesAgo', { n: Math.floor(diff / 60000) });
+        if (diff < 86400000) return t('time.hoursAgo', { n: Math.floor(diff / 3600000) });
 
-        return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' });
+        return date.toLocaleDateString(getLocale(), { year: 'numeric', month: 'short', day: 'numeric' });
     }
 
     async updateCurrentNotebookCounts() {
@@ -3692,8 +3707,8 @@ class OpenNotebook {
 
         const notebookCard = document.querySelector(`.notebook-card[data-id="${this.currentNotebook.id}"]`);
         if (notebookCard) {
-            notebookCard.querySelector('.stat-sources').textContent = `${sources.length} 来源`;
-            notebookCard.querySelector('.stat-notes').textContent = `${notes.length} 笔记`;
+            notebookCard.querySelector('.stat-sources').textContent = t('count.sources', { n: sources.length });
+            notebookCard.querySelector('.stat-notes').textContent = t('count.notes', { n: notes.length });
         }
     }
 }
@@ -4066,10 +4081,10 @@ class TextPreviewer extends BasePreviewer {
                 this.contentEl.innerHTML = marked.parse(text);
                 this.showContent();
             } else {
-                this.showError('该资源没有可显示的文本内容');
+                this.showError(t('preview.noText'));
             }
         } catch (error) {
-            this.showError('加载文本失败: ' + error.message);
+            this.showError(t('preview.loadTextFailedMsg', { msg: error.message }));
         }
     }
 
@@ -4165,7 +4180,7 @@ class TextPreviewer extends BasePreviewer {
             this.searchPrevBtn.disabled = false;
             this.searchNextBtn.disabled = false;
         } else {
-            this.searchCountEl.textContent = this.searchQuery ? '无匹配' : '';
+            this.searchCountEl.textContent = this.searchQuery ? t('preview.noMatch') : '';
             this.searchPrevBtn.disabled = true;
             this.searchNextBtn.disabled = true;
         }
@@ -4291,14 +4306,14 @@ class ImagePreviewer extends BasePreviewer {
                 }, { once: true });
 
                 this.img.addEventListener('error', () => {
-                    this.showError('加载图片失败');
+                    this.showError(t('preview.loadImageFailed'));
                 }, { once: true });
             } else {
-                this.showError('该资源没有可显示的图片');
+                this.showError(t('preview.noImage'));
             }
         } catch (error) {
             console.error('Image loading error:', error);
-            this.showError('加载图片失败: ' + error.message);
+            this.showError(t('preview.loadImageFailedMsg', { msg: error.message }));
         }
     }
 
@@ -4409,7 +4424,7 @@ class AudioPreviewer extends BasePreviewer {
 
         this.transcriptToggle.addEventListener('click', () => {
             this.transcriptContent.classList.toggle('collapsed');
-            this.transcriptToggle.textContent = this.transcriptContent.classList.contains('collapsed') ? '展开' : '收起';
+            this.transcriptToggle.textContent = this.transcriptContent.classList.contains('collapsed') ? t('preview.expand') : t('preview.collapse');
         });
 
         // Keyboard shortcut - save handler reference for cleanup
@@ -4451,10 +4466,10 @@ class AudioPreviewer extends BasePreviewer {
                 }, { once: true });
 
                 this.audio.addEventListener('error', () => {
-                    this.showError('加载音频失败');
+                    this.showError(t('preview.loadAudioFailed'));
                 }, { once: true });
             } else {
-                this.showError('该资源没有可播放的音频');
+                this.showError(t('preview.noAudio'));
             }
 
             // Load transcript
@@ -4465,14 +4480,14 @@ class AudioPreviewer extends BasePreviewer {
                 // Don't add collapsed class - keep transcript visible by default
                 // User can click the toggle button to collapse/expand
                 this.transcriptContent.classList.remove('collapsed');
-                this.transcriptToggle.textContent = '收起';
+                this.transcriptToggle.textContent = t('preview.collapse');
             } else {
                 this.transcriptContent.style.display = 'none';
                 this.transcriptToggle.parentElement.style.display = 'none';
             }
         } catch (error) {
             console.error('Audio loading error:', error);
-            this.showError('加载音频失败: ' + error.message);
+            this.showError(t('preview.loadAudioFailedMsg', { msg: error.message }));
         }
     }
 
@@ -4603,7 +4618,7 @@ class PdfPreviewer extends BasePreviewer {
             const fileUrl = source.file_name ? `/api/files/${source.file_name}` : null;
 
             if (!fileUrl) {
-                this.showError('该资源没有可显示的 PDF');
+                this.showError(t('preview.noPdf'));
                 return;
             }
 
@@ -4637,7 +4652,7 @@ class PdfPreviewer extends BasePreviewer {
             this.renderPage(this.currentPage);
         } catch (error) {
             console.error('PDF loading error:', error);
-            this.showError('加载 PDF 失败: ' + error.message);
+            this.showError(t('preview.loadPdfFailedMsg', { msg: error.message }));
         }
     }
 
@@ -4809,10 +4824,10 @@ class UrlPreviewer extends BasePreviewer {
                     }
                 }, 2000);
             } else {
-                this.showError('该资源没有 URL');
+                this.showError(t('preview.noUrl'));
             }
         } catch (error) {
-            this.showError('加载 URL 失败: ' + error.message);
+            this.showError(t('preview.loadUrlFailedMsg', { msg: error.message }));
         }
     }
 

@@ -1,6 +1,7 @@
 package backend
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
 	"embed"
@@ -124,20 +125,12 @@ func (s *Server) setupRoutes() {
 	// Old: uploads.Static("/", "./data/uploads")
 
 	// Serve index.html at root (with audit)
-	s.http.GET("/", AuditMiddlewareLite(), func(c *gin.Context) {
-		c.Header("Cache-Control", "no-cache")
-		content, _ := frontendFS.ReadFile("frontend/index.html")
-		c.Data(http.StatusOK, "text/html; charset=utf-8", content)
-	})
+	s.http.GET("/", AuditMiddlewareLite(), s.serveIndex)
 
 	// Serve index.html at /notes/:id (for shareable notebook links)
 	// This route allows users to access a notebook directly via URL like /notes/xxxxxxxx
 	// The frontend will parse the notebook ID from the URL and load it
-	s.http.GET("/notes/:id", AuditMiddlewareLite(), func(c *gin.Context) {
-		c.Header("Cache-Control", "no-cache")
-		content, _ := frontendFS.ReadFile("frontend/index.html")
-		c.Data(http.StatusOK, "text/html; charset=utf-8", content)
-	})
+	s.http.GET("/notes/:id", AuditMiddlewareLite(), s.serveIndex)
 
 	// Auth routes (OAuth - no auth required)
 	auth := s.http.Group("/auth")
@@ -278,11 +271,18 @@ func (s *Server) setupRoutes() {
 	}
 
 	// Serve public notebook page
-	s.http.GET("/public/:token", AuditMiddlewareLite(), func(c *gin.Context) {
-		c.Header("Cache-Control", "no-cache")
-		content, _ := frontendFS.ReadFile("frontend/index.html")
-		c.Data(http.StatusOK, "text/html; charset=utf-8", content)
-	})
+	s.http.GET("/public/:token", AuditMiddlewareLite(), s.serveIndex)
+}
+
+// serveIndex serves the SPA's index.html, telling the frontend the configured
+// default language (empty = follow the browser) until the user picks one in the UI
+func (s *Server) serveIndex(c *gin.Context) {
+	c.Header("Cache-Control", "no-cache")
+	content, _ := frontendFS.ReadFile("frontend/index.html")
+	content = bytes.Replace(content,
+		[]byte(`<html lang="zh-CN">`),
+		[]byte(fmt.Sprintf(`<html lang="zh-CN" data-default-lang="%s">`, s.cfg.DefaultLanguage)), 1)
+	c.Data(http.StatusOK, "text/html; charset=utf-8", content)
 }
 
 // loadNotebookVectorIndex loads a notebook's sources into the vector store on demand
@@ -327,6 +327,7 @@ func (s *Server) Start() error {
 // handleListInfographStyles returns all available infographic styles
 func (s *Server) handleListInfographStyles(c *gin.Context) {
 	styles := ListInfographStyles()
+	lang := s.requestLang(c)
 	// Return only id, name, and description (not the full prompt)
 	type StyleResponse struct {
 		ID          string `json:"id"`
@@ -335,10 +336,11 @@ func (s *Server) handleListInfographStyles(c *gin.Context) {
 	}
 	response := make([]StyleResponse, len(styles))
 	for i, style := range styles {
+		name, description := style.LocalizedText(lang)
 		response[i] = StyleResponse{
 			ID:          style.ID,
-			Name:        style.Name,
-			Description: style.Description,
+			Name:        name,
+			Description: description,
 		}
 	}
 	c.JSON(http.StatusOK, gin.H{"styles": response})
@@ -787,6 +789,7 @@ func (s *Server) handleUpload(c *gin.Context) {
 		NotebookID: notebookID,
 		SourceType: sourceType,
 		FileName:   file.Filename,
+		Lang:       s.requestLang(c),
 	})
 
 	// Return immediately with source info
@@ -807,9 +810,10 @@ func (s *Server) handleListNotes(c *gin.Context) {
 	}
 
 	// Fix titles for notes that have default "笔记" title
+	lang := s.requestLang(c)
 	for i := range notes {
 		if notes[i].Title == "笔记" {
-			notes[i].Title = getTitleForType(notes[i].Type)
+			notes[i].Title = getTitleForType(notes[i].Type, lang)
 		}
 	}
 
@@ -892,6 +896,10 @@ func (s *Server) handleTransform(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, ErrorResponse{Error: err.Error()})
 		return
 	}
+	if req.Language = normalizeLang(req.Language); req.Language == "" {
+		req.Language = s.requestLang(c)
+	}
+	lang := req.Language
 
 	// Check if multiple notes of same type are allowed
 	if !s.cfg.AllowMultipleNotesOfSameType {
@@ -902,7 +910,7 @@ func (s *Server) handleTransform(c *gin.Context) {
 		}
 		for _, note := range existingNotes {
 			if note.Type == req.Type {
-				c.JSON(http.StatusConflict, ErrorResponse{Error: "该笔记本已存在相同类型的笔记，不允许创建重复类型"})
+				c.JSON(http.StatusConflict, ErrorResponse{Error: pick(lang, "该笔记本已存在相同类型的笔记，不允许创建重复类型", "This notebook already has a note of this type; duplicates are not allowed")})
 				return
 			}
 		}
@@ -955,8 +963,7 @@ func (s *Server) handleTransform(c *gin.Context) {
 
 	// If type is infograph, generate the image as well
 	if req.Type == "infograph" {
-		extra := "**注意：无论来源是什么语言，请务必使用中文**"
-		prompt := response.Content + "\n\n" + extra
+		prompt := response.Content + "\n\n" + imageLanguageNote(lang)
 		imageModel := s.getImageModelForProvider()
 		imagePath, err := s.agent.provider.GenerateImage(ctx, imageModel, prompt, userID, "infograph")
 		if err != nil {
@@ -974,7 +981,7 @@ func (s *Server) handleTransform(c *gin.Context) {
 		slides := s.agent.ParsePPTSlides(response.Content)
 		if len(slides) > 10 {
 			golog.Errorf("ppt contains too many slides (%d), maximum allowed is 20. skipping image generation.", len(slides))
-			metadata["image_error"] = "PPT页数超过20页上限，已停止生成图片"
+			metadata["image_error"] = pick(lang, "PPT页数超过20页上限，已停止生成图片", "The slide deck exceeds the page limit; image generation was skipped")
 		} else {
 			var slideURLs []string
 			golog.Infof("generating %d slides for ppt...", len(slides))
@@ -983,7 +990,7 @@ func (s *Server) handleTransform(c *gin.Context) {
 				golog.Infof("generating image for slide %d/%d...", i+1, len(slides))
 				// Combine style and slide content for the image generator
 				prompt := fmt.Sprintf("Style: %s\n\nSlide Content: %s", slides[0].Style, slide.Content)
-				prompt += "\n\n**注意：无论来源是什么语言，请务必使用中文**\n"
+				prompt += "\n\n" + imageLanguageNote(lang) + "\n"
 				imageModel := s.getImageModelForProvider()
 				imagePath, err := s.agent.provider.GenerateImage(ctx, imageModel, prompt, userID, fmt.Sprintf("ppt_slide_%d", i+1))
 				if err != nil {
@@ -1010,7 +1017,7 @@ func (s *Server) handleTransform(c *gin.Context) {
 
 	note := &Note{
 		NotebookID: notebookID,
-		Title:      getTitleForType(req.Type),
+		Title:      getTitleForType(req.Type, lang),
 		Content:    noteContent,
 		Type:       req.Type,
 		SourceIDs:  req.SourceIDs,
@@ -1041,7 +1048,7 @@ func (s *Server) handleTransform(c *gin.Context) {
 	if req.Type == "insight" {
 		insightSource := &Source{
 			NotebookID: notebookID,
-			Name:       "洞察报告",
+			Name:       getTitleForType("insight", lang),
 			Type:       "insight",
 			Content:    response.Content,
 			Metadata: map[string]interface{}{
@@ -1065,7 +1072,16 @@ func (s *Server) handleTransform(c *gin.Context) {
 	c.JSON(http.StatusOK, note)
 }
 
-func getTitleForType(t string) string {
+// imageLanguageNote is appended to image-generation prompts so text in the image uses the selected language
+func imageLanguageNote(lang string) string {
+	return pick(lang, "**注意：无论来源是什么语言，请务必使用中文**", "**Note: Always use English, whatever the language of the sources**")
+}
+
+// getTitleForType returns the default note title for a transformation type in the given language
+func getTitleForType(t string, lang string) string {
+	if lang == LangEN {
+		return getTitleForTypeEN(t)
+	}
 	titles := map[string]string{
 		"summary":     "摘要",
 		"faq":         "常见问题解答",
@@ -1086,6 +1102,29 @@ func getTitleForType(t string) string {
 		return title
 	}
 	return "笔记"
+}
+
+func getTitleForTypeEN(t string) string {
+	titles := map[string]string{
+		"summary":     "Summary",
+		"faq":         "FAQ",
+		"study_guide": "Study Guide",
+		"outline":     "Outline",
+		"podcast":     "Podcast Script",
+		"timeline":    "Timeline",
+		"glossary":    "Glossary",
+		"quiz":        "Quiz",
+		"infograph":   "Infographic",
+		"ppt":         "Slides",
+		"mindmap":     "Mind Map",
+		"insight":     "Insight Report",
+		"data_table":  "Data Table",
+		"data_chart":  "Data Chart",
+	}
+	if title, ok := titles[t]; ok {
+		return title
+	}
+	return "Note"
 }
 
 // Chat handlers
@@ -1182,7 +1221,7 @@ func (s *Server) handleSendMessage(c *gin.Context) {
 	}
 
 	// Generate response
-	response, err := s.agent.Chat(ctx, s.store.Store, notebookID, sessionID, req.Message, session.Messages)
+	response, err := s.agent.Chat(ctx, s.store.Store, notebookID, sessionID, req.Message, session.Messages, s.requestLang(c))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, ErrorResponse{Error: fmt.Sprintf("Chat failed: %v", err)})
 		return
@@ -1217,6 +1256,8 @@ func (s *Server) handleChat(c *gin.Context) {
 		return
 	}
 
+	lang := s.requestLang(c)
+
 	// Create or get session
 	sessionID := req.SessionID
 	if sessionID == "" {
@@ -1241,7 +1282,7 @@ func (s *Server) handleChat(c *gin.Context) {
 
 	// Generate title for new sessions (when this is the first message)
 	if isFirstMessage && s.memoryManager != nil {
-		title, titleErr := s.memoryManager.GenerateTitle(ctx, req.Message)
+		title, titleErr := s.memoryManager.GenerateTitle(ctx, req.Message, lang)
 		if titleErr != nil {
 			golog.Warnf("Failed to generate title: %v", titleErr)
 		} else {
@@ -1256,7 +1297,7 @@ func (s *Server) handleChat(c *gin.Context) {
 	var conversationSummary string
 	var historyErr error
 	if s.memoryManager != nil {
-		relevantHistory, conversationSummary, historyErr = s.memoryManager.GetConversationHistory(ctx, sessionID, req.Message)
+		relevantHistory, conversationSummary, historyErr = s.memoryManager.GetConversationHistory(ctx, sessionID, req.Message, lang)
 		if historyErr != nil {
 			golog.Warnf("Failed to get conversation history from memory manager: %v, falling back to all history", historyErr)
 			// Fallback to all history
@@ -1276,7 +1317,7 @@ func (s *Server) handleChat(c *gin.Context) {
 	}
 
 	// Generate response with store and sessionID
-	response, err := s.agent.Chat(ctx, s.store.Store, notebookID, sessionID, req.Message, relevantHistory)
+	response, err := s.agent.Chat(ctx, s.store.Store, notebookID, sessionID, req.Message, relevantHistory, lang)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, ErrorResponse{Error: fmt.Sprintf("Chat failed: %v", err)})
 		return
@@ -1326,7 +1367,7 @@ func (s *Server) handleNotebookOverview(c *gin.Context) {
 
 	if len(sources) == 0 {
 		c.JSON(http.StatusOK, NotebookOverviewResponse{
-			Summary:   "请先为笔记本添加一些来源。",
+			Summary:   pick(s.requestLang(c), "请先为笔记本添加一些来源。", "Add some sources to the notebook first."),
 			Questions: []string{},
 		})
 		return
@@ -1341,7 +1382,7 @@ func (s *Server) handleNotebookOverview(c *gin.Context) {
 	}
 
 	// Generate overview using agent
-	overview, err := s.agent.GenerateNotebookOverview(ctx, sources)
+	overview, err := s.agent.GenerateNotebookOverview(ctx, sources, s.requestLang(c))
 	if err != nil {
 		golog.Errorf("Failed to generate overview for notebook %s: %v", notebookID, err)
 		c.JSON(http.StatusInternalServerError, ErrorResponse{Error: fmt.Sprintf("Failed to generate overview: %v", err)})
@@ -1657,9 +1698,10 @@ func (s *Server) handleListPublicNotes(c *gin.Context) {
 	}
 
 	// Fix titles for notes that have default "笔记" title
+	lang := s.requestLang(c)
 	for i := range notes {
 		if notes[i].Title == "笔记" {
-			notes[i].Title = getTitleForType(notes[i].Type)
+			notes[i].Title = getTitleForType(notes[i].Type, lang)
 		}
 	}
 
@@ -1689,6 +1731,7 @@ type ProcessingTask struct {
 	SourceType string
 	FileName   string
 	FileSize   int64
+	Lang       string // UI language at upload time, for LLM post-processing and status messages
 }
 
 type ProcessingQueue struct {
@@ -1751,7 +1794,7 @@ func (pq *ProcessingQueue) processTask(task ProcessingTask) {
 
 	// Start fake progress in background
 	done := make(chan bool)
-	go pq.updateFakeProgress(ctx, task.SourceID, task.FileName, startTime, estimatedSeconds, done)
+	go pq.updateFakeProgress(ctx, task.SourceID, task.FileName, startTime, estimatedSeconds, task.Lang, done)
 
 	// Update status to processing
 	golog.Infof("[Processing] Updating source %s status to processing (5%%)", task.SourceID)
@@ -1778,7 +1821,9 @@ func (pq *ProcessingQueue) processTask(task ProcessingTask) {
 			llm := pq.agent.GetLLM()
 
 			// Use LLM to format the text
-			prompt := fmt.Sprintf("请为以下文字添加标点符号和分段：\n\n%s\n\n只输出添加标点符号后的文字，不要添加任何说明、前言或格式。", content)
+			prompt := fmt.Sprintf(pick(task.Lang,
+				"请为以下文字添加标点符号和分段：\n\n%s\n\n只输出添加标点符号后的文字，不要添加任何说明、前言或格式。",
+				"Add punctuation and paragraph breaks to the following text:\n\n%s\n\nOutput only the punctuated text, with no explanation, preamble or formatting."), content)
 
 			formattedContent, err := llms.GenerateFromSinglePrompt(ctx, llm, prompt)
 			if err != nil {
@@ -1836,7 +1881,7 @@ func (pq *ProcessingQueue) enqueue(task ProcessingTask) {
 }
 
 // updateFakeProgress updates progress based on time elapsed (1 minute per MB)
-func (pq *ProcessingQueue) updateFakeProgress(ctx context.Context, sourceID, fileName string, startTime time.Time, estimatedSeconds float64, done chan bool) {
+func (pq *ProcessingQueue) updateFakeProgress(ctx context.Context, sourceID, fileName string, startTime time.Time, estimatedSeconds float64, lang string, done chan bool) {
 	golog.Infof("[Processing] Starting fake progress for source %s (estimated %.1f seconds)", sourceID, estimatedSeconds)
 	ticker := time.NewTicker(2 * time.Second)
 	defer ticker.Stop()
@@ -1858,11 +1903,11 @@ func (pq *ProcessingQueue) updateFakeProgress(ctx context.Context, sourceID, fil
 			// Update status message based on progress
 			var statusMsg string
 			if progress < 30 {
-				statusMsg = "正在处理音频..."
+				statusMsg = pick(lang, "正在处理音频...", "Processing audio...")
 			} else if progress < 80 {
-				statusMsg = "正在整理文字..."
+				statusMsg = pick(lang, "正在整理文字...", "Tidying up text...")
 			} else {
-				statusMsg = "正在建立索引..."
+				statusMsg = pick(lang, "正在建立索引...", "Building index...")
 			}
 
 			golog.Infof("[Processing] Updating source %s progress to %d%% (%s)", sourceID, progress, statusMsg)
