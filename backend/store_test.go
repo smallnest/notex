@@ -22,7 +22,11 @@ func TestNewStoreFreshDatabase(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewStore on fresh database: %v", err)
 	}
-	defer s.db.Close()
+	t.Cleanup(func() {
+		if err := s.db.Close(); err != nil {
+			t.Errorf("close store: %v", err)
+		}
+	})
 	if sourceColumnCount(t, s, "status") != 1 {
 		t.Error("sources.status column missing")
 	}
@@ -41,13 +45,19 @@ func TestNewStoreMigratesOldSourcesTable(t *testing.T) {
 		created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, metadata TEXT)`); err != nil {
 		t.Fatal(err)
 	}
-	db.Close()
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
 
 	s, err := NewStore(Config{StorePath: path})
 	if err != nil {
 		t.Fatalf("NewStore on old database: %v", err)
 	}
-	defer s.db.Close()
+	t.Cleanup(func() {
+		if err := s.db.Close(); err != nil {
+			t.Errorf("close store: %v", err)
+		}
+	})
 	for _, col := range []string{"status", "progress", "error_msg"} {
 		if sourceColumnCount(t, s, col) != 1 {
 			t.Errorf("sources.%s column not added", col)
