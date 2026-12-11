@@ -242,12 +242,12 @@ func (a *Agent) Chat(ctx context.Context, store *Store, notebookID, sessionID, m
 		contextBuilder.WriteString(pick(lang, "来源中的相关信息：\n\n", "Relevant information from the sources:\n\n"))
 		sourceLabel := pick(lang, "来源", "Source")
 		for i, doc := range docs {
-			contextBuilder.WriteString(fmt.Sprintf("[%s %d] %s\n", sourceLabel, i+1, doc.PageContent))
+			fmt.Fprintf(&contextBuilder, "[%s %d] %s\n", sourceLabel, i+1, doc.PageContent)
 			// Use source_name from metadata for context display
 			if sourceName, ok := doc.Metadata["source_name"].(string); ok {
-				contextBuilder.WriteString(fmt.Sprintf("%s: %s\n\n", sourceLabel, sourceName))
+				fmt.Fprintf(&contextBuilder, "%s: %s\n\n", sourceLabel, sourceName)
 			} else if sourceName, ok := doc.Metadata["source"].(string); ok {
-				contextBuilder.WriteString(fmt.Sprintf("%s: %s\n\n", sourceLabel, sourceName))
+				fmt.Fprintf(&contextBuilder, "%s: %s\n\n", sourceLabel, sourceName)
 			}
 		}
 	}
